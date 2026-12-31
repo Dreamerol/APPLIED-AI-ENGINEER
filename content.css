@@ -491,14 +491,12 @@ body {
 /* The name and the key words in one quiet line */
 
 .content .signature {
-  font-size: 10px;
+  font-size: 8px;
   line-height: 1.6;
   max-width: none;
   margin-top: 0;
   text-wrap: balance;
 }
-
-.signature .less { display: none; }
 
 .signature + .closing { margin-top: calc(3.4em - 9px); }
 
@@ -518,20 +516,6 @@ body {
   }
 
   .signature + .closing { margin-top: 0; }
-
-}
-
-/* On a phone: the short line, in smaller letters */
-
-@media (max-width: 800px) {
-
-  .content .signature {
-    font-size: 8px;
-  }
-
-  .signature .more { display: none; }
-
-  .signature .less { display: inline; }
 
 }
 
