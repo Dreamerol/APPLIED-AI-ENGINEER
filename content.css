@@ -366,15 +366,17 @@ body {
 
 .closing {
   container-type: inline-size;
-  margin-top: calc(4.8em - 12px); /* the links have 12px of their own */
+  margin-top: calc(4.8em - 9px); /* the icons have 9px of their own */
 }
+
+/* Only the icons, on one row at every width */
 
 .content .closing .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0 0.7em;
+  gap: 0 12px;
   max-width: none;
   margin: 0;
   padding: 0;
@@ -383,46 +385,37 @@ body {
 .closing a {
   position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
+  padding: 9px;
 }
 
 .closing svg {
   flex: none;
-  width: 1.35em;
-  height: 1.35em;
+  width: 32px;
+  height: 32px;
 }
 
-/* Not enough width for five links with words: only the icons, larger, on one row */
+/* The words stay for screen readers */
 
-@container (max-width: 920px) {
+.closing a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Larger on computers */
+
+@container (min-width: 920px) {
 
   .content .closing .actions {
-    gap: 0 12px;
-  }
-
-  .closing .dot {
-    display: none;
-  }
-
-  .closing a {
-    padding: 9px;
+    gap: 0 24px;
   }
 
   .closing svg {
-    width: 32px;
-    height: 32px;
-  }
-
-  /* The words stay for screen readers */
-
-  .closing a span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    width: 44px;
+    height: 44px;
   }
 
 }
