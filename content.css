@@ -362,6 +362,96 @@ body {
 
 }
 
+/* The same links again at the end, three empty lines under the projects */
+
+.closing {
+  container-type: inline-size;
+  margin-top: calc(4.8em - 12px); /* the links have 12px of their own */
+}
+
+.content .closing .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 0.7em;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.closing svg {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* Not enough width for five links: LinkedIn and GitHub above, the other three below */
+
+@container (max-width: 920px) {
+
+  .closing .turn {
+    flex-basis: 100%;
+    height: 0;
+    overflow: hidden;
+  }
+
+}
+
+/* On a phone the icons stand above the words, so the three links stay on one row */
+
+@container (max-width: 480px) {
+
+  .content .closing .actions {
+    gap: 0 1em;
+  }
+
+  .closing .dot:not(.turn) {
+    display: none;
+  }
+
+  .closing a {
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .closing svg {
+    width: 1.75em;
+    height: 1.75em;
+  }
+
+}
+
+/* Very narrow: one link on a row, the icon in front again */
+
+@container (max-width: 310px) {
+
+  .content .closing .actions {
+    flex-direction: column;
+  }
+
+  .closing .turn {
+    display: none;
+  }
+
+  .closing a {
+    flex-direction: row;
+    gap: 0.45em;
+  }
+
+  .closing svg {
+    width: 1.35em;
+    height: 1.35em;
+  }
+
+}
+
 /* Very narrow windows, also a large zoom: long words stay inside the page */
 
 @media (max-width: 260px) {
