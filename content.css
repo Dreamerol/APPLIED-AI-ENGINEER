@@ -509,10 +509,18 @@ body {
   .ending {
     display: flex;
     flex-direction: column;
-    gap: calc(4.2em + 3.2em); /* as between the parts of the page and two lines more */
+    gap: 4.2em; /* as between the parts of the page */
   }
 
-  .content .signature { order: 1; }
+  /* a thin line as wide as the page, the words stand under it */
+
+  .content .signature {
+    order: 1;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 2.7em;
+    border-top: 1px solid rgba(20, 20, 20, 0.28);
+  }
 
   .signature + .closing { margin-top: 0; }
 
