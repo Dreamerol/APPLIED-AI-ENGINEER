@@ -382,7 +382,7 @@ body {
   padding: 0;
 }
 
-.closing a {
+.closing .actions a {
   position: relative;
   display: inline-flex;
   padding: 9px;
@@ -396,13 +396,20 @@ body {
 
 /* The words stay for screen readers */
 
-.closing a span {
+.closing .actions a span {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* The address under the envelope, the same as under the upper Get in Touch */
+
+.closing-email {
+  scroll-margin-bottom: 28px;
+  text-align: center;
 }
 
 /* Larger on computers */
@@ -420,13 +427,34 @@ body {
 
 }
 
+/* With a mouse: about 2.5 times larger. The first, the middle and the last icon stand
+   under the middle of the three projects (their gap is 1.9em), at every window width */
+
+@media (hover: hover) and (pointer: fine) {
+
+  @container (min-width: 600px) {
+
+    .content .closing .actions {
+      gap: 0 calc((100cqi + 1.9em) / 6 - 8cqi - 18px);
+      font-size: 1em;
+    }
+
+    .closing svg {
+      width: 8cqi;
+      height: 8cqi;
+    }
+
+  }
+
+}
+
 @container (max-width: 310px) {
 
   .content .closing .actions {
     gap: 0;
   }
 
-  .closing a {
+  .closing .actions a {
     padding: 9px 5px;
   }
 
