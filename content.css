@@ -512,6 +512,7 @@ body {
 
   .content .signature {
     order: 1;
+    font-size: 11px;
     line-height: 1;
   }
 
