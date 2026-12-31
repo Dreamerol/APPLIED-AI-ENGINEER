@@ -26,7 +26,8 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4.2em 1.9em;
-  padding: 5em max(24px, 2vw) 4.2em;
+  /* the banner has air of its own under its buttons, 5.6vw: with it the texts start as on the golden site */
+  padding: calc(5em + 20px - 5.6vw) max(24px, 2vw) 4.2em;
   font-family: Georgia, "Times New Roman", serif;
   font-variant-numeric: lining-nums;
   font-size: max(1.0625rem, 1.05vw);
@@ -497,24 +498,18 @@ body {
   text-wrap: balance;
 }
 
+.signature .less { display: none; }
+
 .signature + .closing { margin-top: calc(3.4em - 9px); }
 
-/* Without the last words where they would break the line */
-
-@media (max-width: 1340px) {
-
-  .signature .more { display: none; }
-
-}
-
-/* On a computer the line closes the page, as far under the icons as they are under Education */
+/* On a computer the line closes the page, under the icons */
 
 @media (min-width: 801px) {
 
   .ending {
     display: flex;
     flex-direction: column;
-    gap: 4.2em; /* the same as between the parts of the page */
+    gap: calc(4.2em + 1.6em); /* as between the parts of the page and one line more */
   }
 
   .content .signature { order: 1; }
@@ -523,13 +518,17 @@ body {
 
 }
 
-/* On a phone: smaller letters */
+/* On a phone: the short line, in smaller letters */
 
 @media (max-width: 800px) {
 
   .content .signature {
     font-size: 8px;
   }
+
+  .signature .more { display: none; }
+
+  .signature .less { display: inline; }
 
 }
 
