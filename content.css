@@ -484,6 +484,17 @@ body {
 
 }
 
+/* The name and the key words in one quiet line at the very end */
+
+.content .signature {
+  font-size: 8px;
+  line-height: 1.6;
+  max-width: none;
+  margin-top: 3.2em;
+  text-wrap: balance;
+}
+.content .signature .line { display: block; }
+
 /* Very narrow windows, also a large zoom: long words stay inside the page */
 
 @media (max-width: 260px) {
