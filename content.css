@@ -427,21 +427,22 @@ body {
 
 }
 
-/* With a mouse: larger. The first, the middle and the last icon stand
-   under the middle of the three projects (their gap is 1.9em), at every window width */
+/* With a mouse: the row is as wide as the middle project, a third of the page without its
+   two gaps of 1.9em. Five icons and four spaces, all of the same width, grow with the window */
 
 @media (hover: hover) and (pointer: fine) {
 
   @container (min-width: 600px) {
 
     .content .closing .actions {
-      gap: 0 calc((100cqi + 1.9em) / 6 - 5.3cqi - 18px);
+      --icon: max(44px, calc((100cqi - 3.8em) / 27));
+      gap: 0 calc(var(--icon) - 18px);
       font-size: 1em;
     }
 
     .closing svg {
-      width: 5.3cqi;
-      height: 5.3cqi;
+      width: var(--icon);
+      height: var(--icon);
     }
 
   }
