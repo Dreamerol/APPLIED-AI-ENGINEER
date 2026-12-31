@@ -513,7 +513,7 @@ body {
   .content .signature {
     order: 1;
     font-size: 11px;
-    line-height: 1;
+    line-height: 1.2;
   }
 
   .signature + .closing { margin-top: 0; }
