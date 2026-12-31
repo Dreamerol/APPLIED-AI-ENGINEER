@@ -507,19 +507,17 @@ body {
 
 }
 
-/* On a computer the line closes the page, under the icons */
+/* On a computer the line closes the page, as far under the icons as they are under Education */
 
 @media (min-width: 801px) {
 
   .ending {
     display: flex;
     flex-direction: column;
+    gap: 4.2em; /* the same as between the parts of the page */
   }
 
-  .content .signature {
-    order: 1;
-    margin-top: 5.4em;
-  }
+  .content .signature { order: 1; }
 
   .signature + .closing { margin-top: 0; }
 
