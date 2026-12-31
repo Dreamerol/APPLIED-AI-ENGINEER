@@ -70,17 +70,19 @@ body {
   white-space: nowrap;
 }
 
-/* The three text blocks are centered */
+/* The text blocks and the projects are centered */
 
 .intro,
 .jobs,
-.facts {
+.facts,
+.work {
   text-align: center;
 }
 
 .intro p,
 .jobs p,
-.facts p {
+.facts p,
+.work p {
   margin-left: auto;
   margin-right: auto;
 }
