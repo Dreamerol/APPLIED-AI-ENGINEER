@@ -519,7 +519,7 @@ body {
     margin-left: 0;
     margin-right: 0;
     padding-top: 2.7em;
-    border-top: 1px solid rgba(20, 20, 20, 0.28);
+    border-top: 1px solid currentColor; /* as clear as the words */
   }
 
   .signature + .closing { margin-top: 0; }
