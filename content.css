@@ -532,6 +532,22 @@ body {
     margin-top: 10px;
   }
 
+  /* The whole row leads to GitHub; it looks like a link only under the mouse */
+
+  .content .signature .name-row a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  .content .signature .name-row a:hover,
+  .content .signature .name-row a:focus-visible {
+    color: #141414;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
   /* A short black line above the words; the words stay in their place */
 
   .content .signature::before {
