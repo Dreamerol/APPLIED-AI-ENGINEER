@@ -434,7 +434,7 @@ width="320" height="220">
 Mihaela Koseva (Михаела Косева) • Sofia University (Софийски Университет) • SMG (СМГ) • Sofia • AI Engineer • Software Engineer • Applied AI • Applied Machine Learning • LLMs (Large Language Models) • RAG (Retrieval-Augmented Generation) • NLP (Natural Language Processing) • Information Retrieval • Vector Embeddings • Semantic Search • Deep Learning • Neural Networks • Model Optimization • Computer Vision • Image Processing • OpenCV • Object Detection • Data Science • Python • C++ • Java • SQL • PyTorch • TensorFlow • Scikit-learn • Pandas • NumPy • ETL • Data Modeling • Data Systems & APIs • MLOps • Git • GitHub: Dreamerol • github.com/Dreamerol
 </p>
 <p style="font-size:7px; opacity:0.7;">
-© 2026 Mihaela Koseva (Михаела Косева) • Sofia University (Софийски Университет) • Original design
+© Mihaela Koseva (Михаела Косева) • Sofia University (Софийски Университет) • Original design
 </p>
 <p style="font-size:7px; opacity:0.7;">
 🔗 GitHub:
