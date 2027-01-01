@@ -498,6 +498,8 @@ body {
   text-wrap: balance;
 }
 
+.signature .large-screen { display: none; }
+
 .signature + .closing { margin-top: calc(3.4em - 9px); }
 
 /* On a computer the line closes the page, under the icons */
@@ -512,9 +514,51 @@ body {
 
   .content .signature {
     order: 1;
+    position: relative;
     color: #95918a; /* quiet, but still readable */
     font-size: 11px;
-    line-height: 1.2;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 1240px; /* three rows, also in a wide window */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .signature .small-screen { display: none; }
+  .signature .large-screen { display: inline; }
+
+  .signature .name-row {
+    display: block;
+    margin-top: 10px;
+  }
+
+  /* The whole row leads to GitHub; it looks like a link only under the mouse */
+
+  .content .signature .name-row a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  .content .signature .name-row a:hover,
+  .content .signature .name-row a:focus-visible {
+    color: #141414;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* A short black line above the words; the words stay in their place */
+
+  .content .signature::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    width: 42px;
+    height: 1px;
+    margin-left: -21px;
+    background: #141414;
   }
 
   .signature + .closing { margin-top: 0; }
