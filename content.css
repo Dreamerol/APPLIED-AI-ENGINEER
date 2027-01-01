@@ -219,6 +219,45 @@ body {
   color: #6b6862;
 }
 
+/* The live demo under the projects, on computers */
+
+.live { display: none; }
+
+@media (min-width: 801px) {
+
+  .live {
+    display: block;
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .live a {
+    display: block;
+    max-width: 62em;
+    margin: 0 auto;
+    color: #141414;
+    font-weight: 700;
+  }
+
+  .live img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.9em;
+  }
+
+  .live span {
+    text-decoration: underline;
+    text-decoration-color: #8f8b84;
+    text-underline-offset: 5px;
+  }
+
+  .live a:hover span {
+    color: #6b6862;
+  }
+
+}
+
 .content .tools,
 .content .role {
   color: #5c5953;

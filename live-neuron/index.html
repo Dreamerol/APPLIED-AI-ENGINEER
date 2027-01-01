@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Spiking Neuron — Mihaela Koseva (Михаела Косева) | AI / Machine Learning Engineer</title>
+<meta name="description" content="Live demo of an Izhikevich spiking neuron, running in the browser: change the input current and watch the spikes. Computational neuroscience by Mihaela Koseva (Михаела Косева), AI / Machine Learning Engineer.">
+<meta name="author" content="Mihaela Koseva (Михаела Косева)">
+<link rel="canonical" href="https://dreamerol.github.io/APPLIED-AI-ENGINEER/live-neuron/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live Spiking Neuron — Mihaela Koseva (Михаела Косева)">
+<meta property="og:description" content="Live demo of an Izhikevich spiking neuron, running in the browser: change the input current and watch the spikes. Computational neuroscience by Mihaela Koseva (Михаела Косева), AI / Machine Learning Engineer.">
+<meta property="og:url" content="https://dreamerol.github.io/APPLIED-AI-ENGINEER/live-neuron/">
+<meta property="og:image" content="https://dreamerol.github.io/APPLIED-AI-ENGINEER/Assets/project-spiking-neurons.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Live Spiking Neuron",
+  "url": "https://dreamerol.github.io/APPLIED-AI-ENGINEER/live-neuron/",
+  "description": "Live demo of an Izhikevich spiking neuron, running in the browser: change the input current and watch the spikes. Computational neuroscience by Mihaela Koseva (Михаела Косева), AI / Machine Learning Engineer.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "keywords": "Spiking Neural Networks, SNN, Izhikevich Model, Computational Neuroscience, Euler Method, Neural Dynamics, Simulation",
+  "author": { "@id": "https://dreamerol.github.io/MIHAELA-KOSEVA-AI/#person", "@type": "Person", "name": "Mihaela Koseva", "alternateName": "Михаела Косева" }
+}
+</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9f7f3; color: #1f1f1f; font-family: Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; font-size: 18px; line-height: 1.55; }
+main { max-width: 1160px; margin: 0 auto; padding: 40px 28px 48px; text-align: center; }
+h1 { margin: 0; color: #141414; font-size: clamp(1.45em, 7vw, 2.3em); line-height: 1.15; }
+p { margin: 0.7em auto 0; max-width: 44em; text-wrap: balance; }
+a { color: inherit; text-decoration-color: #8f8b84; text-underline-offset: 4px; }
+a:hover { color: #6b6862; }
+.screen { position: relative; margin-top: 26px; background: #0c0c0c; }
+canvas { display: block; width: 100%; height: min(62vh, 560px); min-height: 330px; }
+.current { display: block; margin-top: 24px; font-weight: 700; font-size: 1.1em; }
+.current output { display: inline-block; min-width: 2.2em; text-align: left; }
+input[type=range] { width: min(100%, 620px); height: 44px; margin: 2px 0 0; accent-color: #141414; cursor: pointer; }
+.says { min-height: 3.2em; }
+.types { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 0; padding: 0; border: 0; }
+.types legend { width: 100%; padding: 0; margin-bottom: 8px; font-weight: 700; }
+button { min-height: 44px; padding: 8px 18px; border: 1px solid #141414; border-radius: 0; background: none; color: #141414; font: inherit; cursor: pointer; }
+button:hover { background: #ebe8e1; }
+button[aria-pressed=true] { background: #141414; color: #f9f7f3; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #141414; outline-offset: 4px; }
+.screen button { position: absolute; top: 12px; right: 12px; border-color: #8f8b84; background: #0c0c0c; color: #f4f0e9; }
+.screen button:hover { background: #2a2a2a; }
+.model { margin-top: 30px; font-size: 1.02em; }
+.model span { display: inline-block; margin: 0 0.9em; }
+.small { color: #5c5953; font-size: 0.88em; }
+@media (max-width: 500px) { body { font-size: 16px; } main { padding: 26px 14px 36px; } canvas { height: 380px; } button { padding: 8px 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Live Spiking Neuron</h1>
+  <p>Move the slider and the neuron answers with electrical spikes. Nothing is recorded: every moment is calculated now, in your browser, ten times slower than in the brain.</p>
+
+  <div class="screen">
+    <canvas id="screen" role="img" aria-label="A neuron that lights up with every spike, and under it the line of its voltage in time"></canvas>
+    <button id="pause" type="button">Pause</button>
+  </div>
+
+  <label class="current" for="current">Input current: <output id="value" for="current">10</output></label>
+  <input id="current" type="range" min="0" max="20" step="0.5" value="10">
+  <p class="says" id="says" role="status"></p>
+
+  <fieldset class="types" id="types"><legend>Type of neuron</legend></fieldset>
+  <p id="about"></p>
+
+  <p class="model"><span>v′ = 0.04v² + 5v + 140 − u + I</span> <span>u′ = a(bv − u)</span> <span>when v reaches 30 mV: v = c, u = u + d</span></p>
+  <p class="small" id="numbers"></p>
+  <p class="small">Izhikevich model, Euler method with a step of 0.01 ms – the same equations as in the Python project <a href="https://github.com/Dreamerol/SNN-NEURAL-ACTIVITY">Spiking Neural Networks</a> by <a href="../">Mihaela Koseva</a>.</p>
+</main>
+
+<script>
+/* CORE: the model, without any drawing */
+const STEP = 0.01; // ms
+const TYPES = {
+  RS:  { name: "Regular",       a: 0.02, b: 0.2,  c: -65, d: 8, text: "Regular spiking: one spike after another. After each one the neuron gets a little tired, so the first spikes are the closest." },
+  IB:  { name: "Bursting",      a: 0.02, b: 0.2,  c: -55, d: 4, text: "Intrinsically bursting: it starts with a quick group of spikes and goes on with single ones." },
+  CH:  { name: "Chattering",    a: 0.02, b: 0.2,  c: -50, d: 2, text: "Chattering: groups of spikes, close to each other, again and again." },
+  FS:  { name: "Fast",          a: 0.1,  b: 0.2,  c: -65, d: 2, text: "Fast spiking: it recovers quickly, so it can fire very often." },
+  LTS: { name: "Low threshold", a: 0.02, b: 0.25, c: -65, d: 2, text: "Low-threshold spiking: even a very weak current wakes it up." }
+};
+// at rest both derivatives are zero: 0.04v² + (5 − b)v + 140 = 0, the smaller root
+function rest(p) {
+  const v = (-(5 - p.b) - Math.sqrt((5 - p.b) ** 2 - 4 * 0.04 * 140)) / (2 * 0.04);
+  return { v, u: p.b * v };
+}
+// one step of Euler; returns true when there is a spike
+function step(s, I, p) {
+  const dv = 0.04 * s.v * s.v + 5 * s.v + 140 - s.u + I;
+  const du = p.a * (p.b * s.v - s.u);
+  s.v += STEP * dv;
+  s.u += STEP * du;
+  if (s.v < 30) return false;
+  s.v = p.c;
+  s.u += p.d;
+  return true;
+}
+/* END OF CORE */
+
+const $ = id => document.getElementById(id);
+const canvas = $("screen"), pen = canvas.getContext("2d");
+const SPEED = 0.1;      // ms of the neuron for one ms of real time
+const WINDOW = 300;     // ms on the screen
+const SAMPLE = 10;      // steps between two points of the line
+const TRAVEL = 35;      // ms for a spike to run along the axon, only for the picture
+
+let type = "RS", p = TYPES[type], state = rest(p), I = 10, time = 0, left = 0;
+let line = [], spikes = [], glow = 0, fade = 3.5, running = !matchMedia("(prefers-reduced-motion: reduce)").matches, before = 0;
+let tree = null, W = 0, H = 0;
+
+function advance(ms) {
+  left += ms;
+  let n = Math.floor(left / STEP);
+  left -= n * STEP;
+  for (let top = false, i = 1; i <= n; i++) {
+    time += STEP;
+    if (step(state, I, p)) {
+      // more than three flashes in a second are bad for the eyes: then the cell stays lit
+      const pause = spikes.length ? time - spikes[spikes.length - 1] : WINDOW;
+      fade = pause < 340 * SPEED ? pause * 10 : 3.5;
+      spikes.push(time); top = true; glow = 1;
+    }
+    if (i % SAMPLE === 0 || i === n || top) { line.push([time, top ? 30 : state.v]); if (top) line.push([time, state.v]); top = false; }
+  }
+  while (line.length && line[0][0] < time - WINDOW - 2) line.shift();
+  while (spikes.length && spikes[0] < time - WINDOW) spikes.shift();
+  glow *= Math.exp(-ms / fade);
+}
+
+// the branches are drawn once, in a dark and in a bright picture; the bright one appears with the spikes
+function grow() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = W * ratio; canvas.height = H * ratio;
+  pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const h = H * 0.56, size = Math.min(h * 0.5, W * (W < 500 ? 0.27 : 0.2)), x = Math.max(size * 1.05, W * 0.2), y = h * 0.52;
+  let seed = 11; const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const parts = [], tips = [];
+  const branch = (x, y, angle, length, width, depth) => {
+    const points = [[x, y]];
+    for (let i = 0; i < 6; i++) { angle += (chance() - 0.5) * 0.35; x += Math.cos(angle) * length / 6; y += Math.sin(angle) * length / 6; points.push([x, y]); }
+    parts.push([points, width, depth]);
+    if (depth === 0) { tips.push([x, y]); return; }
+    const spread = 0.35 + chance() * 0.25;
+    branch(x, y, angle - spread, length * (0.62 + chance() * 0.16), width * 0.62, depth - 1);
+    branch(x, y, angle + spread, length * (0.62 + chance() * 0.16), width * 0.62, depth - 1);
+  };
+  for (let i = 0; i < 7; i++) branch(x, y, 0.75 + i * (Math.PI * 2 - 1.5) / 6, size * 0.36, size * 0.055, 4);
+  const own = parts.length, ownTips = tips.length; // the branches of the cell; the next ones are at the end of the axon
+  const end = Math.min(W - size * 0.75, W * 0.86), axon = [];
+  for (let i = 0; i <= 60; i++) { const k = i / 60; axon.push([x + (end - x) * k, y + Math.sin(k * Math.PI * 1.6) * h * 0.07]); }
+  const [ex, ey] = axon[60];
+  for (let i = 0; i < 4; i++) branch(ex, ey, -0.75 + i * 0.5, size * 0.24, size * 0.03, 2);
+  const paint = bright => {
+    const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
+    const g = c.getContext("2d"); g.scale(ratio, ratio); g.lineCap = g.lineJoin = "round";
+    g.strokeStyle = g.fillStyle = bright ? "#ffffff" : "#77736c";
+    if (bright) { g.shadowColor = "#ffffff"; g.shadowBlur = 14 * ratio; }
+    const draw = (points, width) => { g.lineWidth = Math.max(width, 0.8); g.beginPath(); points.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); };
+    parts.slice(0, bright ? own : undefined).forEach(([points, width]) => draw(points, width));
+    if (!bright) draw(axon, size * 0.035);
+    tips.slice(0, bright ? ownTips : undefined).forEach(([a, b]) => { g.beginPath(); g.arc(a, b, bright ? 1.9 : 1.4, 0, 7); g.fill(); });
+    g.beginPath(); g.arc(x, y, size * 0.105, 0, 7); g.fill();
+    return c;
+  };
+  tree = { dark: paint(false), bright: paint(true), axon, x, y, size, h };
+}
+
+function draw() {
+  if (!tree) return;
+  pen.fillStyle = "#0c0c0c"; pen.fillRect(0, 0, W, H);
+  pen.globalAlpha = 1; pen.drawImage(tree.dark, 0, 0, W, H);
+  // the whole cell lights up, the axon only where the spike passes
+  pen.globalAlpha = Math.min(1, glow); pen.drawImage(tree.bright, 0, 0, W, H); pen.globalAlpha = 1;
+  const light = pen.createRadialGradient(tree.x, tree.y, 0, tree.x, tree.y, tree.size * 0.8);
+  light.addColorStop(0, `rgb(255 255 255 / ${0.1 + 0.6 * glow})`); light.addColorStop(1, "rgb(255 255 255 / 0)");
+  pen.fillStyle = light; pen.fillRect(0, 0, W, tree.h);
+  for (const t of spikes) {
+    const k = (time - t) / TRAVEL;
+    if (k > 1.5) continue;
+    const [a, b] = tree.axon[Math.min(60, Math.round(k * 60))], fade = k > 1 ? (1.5 - k) * 2 : 1, r = tree.size * (k > 1 ? 0.5 : 0.17);
+    const g = pen.createRadialGradient(a, b, 0, a, b, r);
+    g.addColorStop(0, `rgb(255 255 255 / ${fade})`); g.addColorStop(0.25, `rgb(255 255 255 / ${0.55 * fade})`); g.addColorStop(1, "rgb(255 255 255 / 0)");
+    pen.fillStyle = g; pen.fillRect(a - r, b - r, 2 * r, 2 * r);
+  }
+  // the voltage
+  const top = H * 0.64, bottom = H - 34, px = t => W - 14 - (time - t) / WINDOW * (W - 28), py = v => bottom - (v + 90) / 125 * (bottom - top);
+  pen.font = "14px Georgia, serif"; pen.textBaseline = "middle"; pen.textAlign = "left"; pen.lineWidth = 1;
+  pen.strokeStyle = "#3a3835"; pen.beginPath(); pen.moveTo(14, py(30)); pen.lineTo(W - 14, py(30)); pen.stroke();
+  pen.fillStyle = "#bdb4a8"; pen.fillText("30 mV: spike", 14, py(30) - 13);
+  pen.textAlign = "right"; pen.fillText(W > 420 ? `voltage of the neuron, the last ${WINDOW} ms` : `last ${WINDOW} ms`, W - 14, H - 14);
+  pen.strokeStyle = "#ffffff"; pen.lineWidth = 2; pen.lineJoin = "round"; pen.beginPath();
+  pen.save(); pen.rect(14, 0, W - 28, H); pen.clip(); pen.beginPath();
+  line.forEach(([t, v], i) => i ? pen.lineTo(px(t), py(v)) : pen.moveTo(px(t), py(v)));
+  pen.stroke(); pen.restore();
+}
+
+let said = "", lastSaid = 0;
+function say(now) {
+  if (now - lastSaid < 700) return;
+  lastSaid = now;
+  const seen = Math.min(time, WINDOW), fresh = spikes.length && time - spikes[spikes.length - 1] < 150;
+  const text = time < 40 ? "" : fresh ? `About ${Math.round(spikes.length / seen * 1000)} spikes in one second of its life.` : I === 0 ? "No current: the neuron rests." : "The current is too weak: the neuron stays silent.";
+  if (text !== said) $("says").textContent = said = text;
+}
+
+function frame(now) {
+  if (running) { advance(Math.min(now - before, 60) * SPEED); say(now); }
+  before = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+function choose(key) {
+  type = key; p = TYPES[key]; state = rest(p); time = left = glow = 0; line = []; spikes = [];
+  $("about").textContent = p.text;
+  $("numbers").textContent = `a = ${p.a}, b = ${p.b}, c = ${p.c}, d = ${p.d}`.replaceAll("-", "−");
+  for (const b of $("types").querySelectorAll("button")) b.setAttribute("aria-pressed", b.value === key);
+}
+for (const key in TYPES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.value = key; b.textContent = TYPES[key].name; b.onclick = () => choose(key);
+  $("types").append(b);
+}
+$("current").oninput = e => { I = +e.target.value; $("value").textContent = I; };
+const label = () => { $("pause").textContent = running ? "Pause" : "Start"; };
+$("pause").onclick = () => { running = !running; label(); };
+new ResizeObserver(grow).observe(canvas);
+I = +$("current").value; $("value").textContent = I;
+choose("RS"); label(); grow(); requestAnimationFrame(t => { before = t; frame(t); });
+</script>
+</body>
+</html>
