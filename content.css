@@ -512,9 +512,23 @@ body {
 
   .content .signature {
     order: 1;
+    position: relative;
     color: #95918a; /* quiet, but still readable */
     font-size: 11px;
     line-height: 1.2;
+  }
+
+  /* A short black line above the words; the words stay in their place */
+
+  .content .signature::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    width: 56px;
+    height: 1px;
+    margin-left: -28px;
+    background: #141414;
   }
 
   .signature + .closing { margin-top: 0; }
