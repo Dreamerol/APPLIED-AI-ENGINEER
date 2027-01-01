@@ -554,9 +554,9 @@ body {
     content: "";
     position: absolute;
     left: 50%;
-    top: -12px;
+    top: -13px;
     width: 42px;
-    height: 1px;
+    height: 2px;
     margin-left: -21px;
     background: #141414;
   }
